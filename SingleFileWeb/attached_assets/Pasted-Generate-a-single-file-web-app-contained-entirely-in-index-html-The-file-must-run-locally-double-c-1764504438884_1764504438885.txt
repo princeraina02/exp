@@ -1,0 +1,108 @@
+Generate a single-file web app contained entirely in index.html. The file must run locally (double-click to open in a browser) and also run on Replit without any external build step. Use only HTML, CSS, and plain JavaScript (no frameworks). The UI should be mobile-first, responsive, and accessible.
+
+App name: Tiny Expense Logger (single-file)
+
+Key functional requirements
+
+Single file: All HTML, CSS (preferably in <style>), and JS (in <script>) must live in index.html. No external assets required. Comments at the top should explain how to open locally and how to test export/import and month navigation.
+
+Data persistence: Save all app data in localStorage under the key expenseLoggerData. Data model:
+
+{
+  "settings": { "currencySymbol": "₹", "decimalPlaces": 2 },
+  "categories": [{ "id": "c1", "name": "Food" }],
+  "expenses": [
+    { "id": "e1", "desc": "Lunch", "amount": 120.5, "date": "2025-11-30", "categoryId": "c1", "originalCategoryName": null }
+  ]
+}
+
+
+Add expense: Form with description, amount, date (default today), category select (including “Uncategorized”). Validate inputs. On submit add expense to expenses with generated unique id (e.g., e_ + timestamp).
+
+Categories settings: Settings panel to add / rename / delete categories.
+
+When deleting a category: do not delete related expenses. Set their categoryId to null and store originalCategoryName equal to the deleted name. Expenses should display Uncategorized (was: <Old Name>).
+
+Currency settings: In settings let the user select a currency symbol (₹, $, €, £, or custom) and decimal places. All amount displays must use these settings. Stored amounts are numeric; formatting is display-only.
+
+Totals:
+
+Show Total Spent (all expenses) prominently.
+
+Show This Month Spent for the current calendar month (based on the browser local timezone).
+
+When a specific month tab is selected, show Month Total for that month and a small overall total secondary label.
+
+Month navigation UI
+
+A horizontal, scrollable month tab bar above the expense list with an All tab and monthly tabs (e.g., Nov 2025, Oct 2025, etc) covering at least the months present in the data and the last 12 months.
+
+Clicking a tab filters the list to that month.
+
+Support touch swipe to change months (implement touchstart, touchmove, touchend with a threshold) and mouse wheel horizontal scroll while hovering the month bar. Also support keyboard left/right arrows when the month bar is focused. Active tab should be visually highlighted.
+
+Export / Import
+
+Export JSON: download entire expenseLoggerData (or currently filtered view if user chooses) as expense-logger-backup-YYYYMMDD-HHMMSS.json. Use Blob, URL.createObjectURL(), and revoke the URL after download.
+
+Export CSV: option to export current month or all expenses. CSV columns: id,description,amount,date,categoryId,originalCategoryName. Properly escape commas and quotes. Filenames: expense-logger-YYYYMM.csv for month or expense-logger-all-YYYYMMDD-HHMMSS.csv.
+
+Import JSON: accept JSON files created by the app. Validate schema. Merge into existing data safely: if incoming IDs collide, generate new IDs for imported items. After import, save and refresh UI. Show a success or error toast for feedback.
+
+Delete & Undo
+
+Deleting an expense prompts a confirmation and after delete shows an undo toast for 5 seconds. If user clicks undo, restore the expense.
+
+Filtering & list
+
+Filter dropdown: All / This month / by category. The month bar overrides the month filter (selecting a month shows only that month).
+
+Expense list shows description, formatted amount, date (YYYY-MM-DD or friendly), and category label. Provide a delete button per expense.
+
+Export/Import edge cases
+
+When exporting CSV for a month ensure only rows from that month included.
+
+On import, prevent duplicate categories by name: if a category name from the import already exists, reuse existing category id for that name.
+
+UX & accessibility
+
+Semantic HTML (form, button, ul/li), aria labels for month tabs and file inputs.
+
+Mobile-first responsive layout.
+
+Keyboard accessible controls.
+
+Developer comments & notes
+
+Add inline comments for key functions: loadData, saveData, formatCurrency, exportJSON, exportCSV, importJSON, month filtering, and swipe handling.
+
+Include the sample Blob download snippet and explain CSV escaping rules in a comment.
+
+Polish & resilience
+
+Validate all user inputs and show friendly messages.
+
+Use a small modal for destructive actions.
+
+If there are no categories, ensure “Uncategorized” is a selectable default and creation of first category is easy.
+
+Use smooth scrolling for month bar and snap to active tab when changing months.
+
+Acceptance checks (what to verify after generation)
+
+Add categories “Food”, “Transport”. Add expenses across at least two months. Refresh the page — data persists.
+
+Click month tabs, swipe on a touch device, and mouse-wheel-scroll the month bar—months change and active tab highlights.
+
+Delete category “Transport”; its expenses remain and display Uncategorized (was: Transport).
+
+Export current month to CSV — open in Excel/LibreOffice; rows match. Export full JSON and import it back — no duplicates, data restored.
+
+Delete an expense and undo via toast within 5 seconds — expense returns.
+
+Totals at top update correctly for All, This Month, and selected month.
+
+Extra: Add a small “Reset demo data” button (commented out by default) that populates sample categories and expenses for testing.
+
+Generate well-structured, commented index.html that meets all the above. Keep code readable and avoid unnecessary complexity. Provide no external links or external libraries.
